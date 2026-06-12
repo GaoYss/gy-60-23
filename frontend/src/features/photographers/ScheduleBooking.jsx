@@ -37,7 +37,15 @@ export function ScheduleBooking({ packages, photographers }) {
   }, [form.photographerId, form.date]);
 
   function updateField(field, value) {
-    setForm((current) => ({ ...current, [field]: value, ...(field === "date" ? { time: "" } : {}) }));
+    if (field === "date") {
+      setForm((current) => ({ ...current, date: value, time: "" }));
+      setSlots([]);
+    } else if (field === "photographerId") {
+      setForm((current) => ({ ...current, photographerId: value, date: "", time: "" }));
+      setSlots([]);
+    } else {
+      setForm((current) => ({ ...current, [field]: value }));
+    }
   }
 
   async function handleSubmit(event) {
